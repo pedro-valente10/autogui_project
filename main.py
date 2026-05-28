@@ -4,6 +4,7 @@ from selenium.webdriver.chrome.options import Options
 import time
 import re
 
+import sys
 import os
 import base64
 from email.mime.text import MIMEText
@@ -16,18 +17,25 @@ SCOPES = ['https://www.googleapis.com/auth/gmail.send']
 
 def autenticar():
     creds = None
+    if getattr(sys, 'frozen', False):
+        base_dir = os.path.dirname(sys.executable)
+    else:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        
+    caminho_token = os.path.join(base_dir, 'token.json')
+    caminho_credentials = os.path.join(base_dir, 'credentials.json')
 
-    if os.path.exists('token.json'):
-        creds = Credentials.from_authorized_user_file('token.json', SCOPES)
+    if os.path.exists(caminho_token):
+        creds = Credentials.from_authorized_user_file(caminho_token, SCOPES)
 
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:
-            flow = InstalledAppFlow.from_client_secrets_file('credentials.json', SCOPES)
+            flow = InstalledAppFlow.from_client_secrets_file(caminho_credentials, SCOPES)
             creds = flow.run_local_server(port=0)
 
-        with open('token.json', 'w') as token:
+        with open(caminho_token, 'w') as token:
             token.write(creds.to_json())
 
     return creds
