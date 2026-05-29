@@ -4,5 +4,6 @@ galaxy_s25.png
 MyAutomation.spec
 dist/
 build/
+
 venv/
 .env

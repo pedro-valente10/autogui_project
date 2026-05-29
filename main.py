@@ -91,7 +91,8 @@ time.sleep(5)
 nome_produto1 =  navegador.title
 precoInt_produto1 = navegador.find_element("class name", "a-price-whole").text
 precoFloat_produto1 = navegador.find_element("class name", "a-price-fraction").text
-precoParcelado_produto1 = navegador.find_element("css selector", ".a-size-base.a-text-bold").text
+bloco = navegador.find_element("id", "promotionMessageInsideBuyBox_feature_div")
+precoParcelado_produto1 = bloco.find_element("css selector", ".a-size-base.a-text-bold").text
 flags_produto1 = flags(precoParcelado_produto1)
 print(f"Nome - {nome_produto1}")
 print(f"Preço à vista - R$ {precoInt_produto1},{precoFloat_produto1}")
